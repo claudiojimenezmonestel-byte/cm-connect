@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<!--
+    layout.html - Plantilla base del sitio (Persona 3)
+
+    Reutiliza los fragmentos ya existentes fragmentos/header y fragmentos/navbar
+    (hechos por Persona 1 y Persona 2) para no duplicar cabecera ni menu.
+
+    USO en una pagina de contenido:
+
+    <html xmlns:th="http://www.thymeleaf.org"
+          th:replace="~{layout :: layout('Titulo de la pagina - C&M Connect', ~{::#contenido})}">
+    <body>
+        <div id="contenido">
+            ... contenido especifico de la pagina ...
+        </div>
+    </body>
+    </html>
+
+    Nota para Persona 4: footer disponible y activo (fragmentos/footer :: footer).
+-->
+<html lang="es" xmlns:th="http://www.thymeleaf.org" th:fragment="layout(titulo, contenido)">
+<head th:replace="~{fragmentos/header :: header(${titulo})}"></head>
+<body>
+    <nav th:replace="~{fragmentos/navbar :: navbar}"></nav>
+
+    <main class="container mt-5">
+        <div th:replace="${contenido}"></div>
+    </main>
+
+    <footer th:replace="~{fragmentos/footer :: footer}"></footer>
+</body>
+</html>

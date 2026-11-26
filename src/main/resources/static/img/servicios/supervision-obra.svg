@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 800 480"
+     role="img"
+     aria-labelledby="title desc">
+
+    <title id="title">
+        Supervisión e inspección de obra
+    </title>
+
+    <desc id="desc">
+        Ingeniero con casco revisando una construcción.
+    </desc>
+
+    <defs>
+        <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#fff7df"/>
+            <stop offset="1" stop-color="#fffdfa"/>
+        </linearGradient>
+    </defs>
+
+    <rect width="800"
+          height="480"
+          rx="28"
+          fill="url(#bg)"/>
+
+    <path d="M85 375h630"
+          stroke="#414141"
+          stroke-width="12"
+          stroke-linecap="round"/>
+
+    <path d="M486 374V160h170v214M514 201h114M514 247h114M514 293h114"
+          fill="#d8e9f6"
+          stroke="#1769aa"
+          stroke-width="9"/>
+
+    <path d="M564 160V95M537 96h56"
+          stroke="#414141"
+          stroke-width="10"
+          stroke-linecap="round"/>
+
+    <circle cx="293"
+            cy="177"
+            r="62"
+            fill="#d89968"/>
+
+    <path d="M226 167c8-70 126-79 139 0"
+          fill="#f3b61f"
+          stroke="#8b6300"
+          stroke-width="8"/>
+
+    <path d="M211 170h166"
+          stroke="#8b6300"
+          stroke-width="10"
+          stroke-linecap="round"/>
+
+    <path d="M195 374c4-105 42-150 98-150s94 45 98 150"
+          fill="#1769aa"/>
+
+    <path d="M291 226v148M246 250l45 55 47-55"
+          fill="none"
+          stroke="#fff"
+          stroke-width="10"
+          stroke-linejoin="round"/>
+
+    <rect x="96"
+          y="255"
+          width="116"
+          height="86"
+          rx="10"
+          fill="#fff"
+          stroke="#414141"
+          stroke-width="7"/>
+
+    <path d="M121 283h67M121 307h49"
+          stroke="#1769aa"
+          stroke-width="7"
+          stroke-linecap="round"/>
+
+</svg>

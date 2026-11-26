@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+    <head th:replace="~{fragmentos/header :: header('Administrar Areas - C&M Connect')}"></head>
+    <body>
+        <nav th:replace="~{fragmentos/navbar :: navbar}"></nav>
+
+        <div class="container mt-5">
+            <h2>Administrar Areas de Especialidad</h2>
+
+            <a th:href="@{/areas/nuevo}" class="btn btn-primary mb-3">Nueva Area</a>
+            <a th:href="@{/areas}" class="btn btn-outline-secondary mb-3">Ver vista publica</a>
+
+            <table class="table table-bordered">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        
+                        <th>Nombre</th>
+                        <th>Descripcion</th>
+                        <th>Activo</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="area : ${areas}">
+                        <td th:text="${area.idArea}"></td>
+                        <td th:text="${area.nombre}"></td>
+                        <td th:text="${area.descripcion}"></td>
+                        <td th:text="${area.activo} ? 'Si' : 'No'"></td>
+                        <td>
+                            <a th:href="@{/areas/editar/{id}(id=${area.idArea})}" class="btn btn-warning btn-sm">Editar</a>
+                            <a th:href="@{/areas/eliminar/{id}(id=${area.idArea})}" class="btn btn-danger btn-sm"
+                               onclick="return confirm('¿Eliminar esta area?');">Eliminar</a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </body>
+</html>

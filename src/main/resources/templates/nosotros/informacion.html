@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: layout('Sobre Nosotros - C&M Connect', ~{::#contenido})}">
+<body>
+<div id="contenido">
+    <h2 class="text-center">Sobre Nosotros</h2>
+    <p class="text-muted text-center" th:if="${informacion}" th:text="${informacion.objetivoAlcance}"></p>
+
+    <h3 class="text-center mt-5 mb-4">Nuestros clientes</h3>
+    <div class="row justify-content-center">
+        <div class="col-6 col-md-3 mb-4 text-center" th:each="cliente : ${clientes}">
+            <img th:if="${cliente.logoUrl}" th:src="${cliente.logoUrl}" th:alt="${cliente.nombre}"
+                 class="img-fluid" style="max-height:100px;">
+            <p th:text="${cliente.nombre}" th:unless="${cliente.logoUrl}"></p>
+        </div>
+    </div>
+    <p th:if="${#lists.isEmpty(clientes)}" class="text-center text-muted">Aun no hay clientes publicados.</p>
+
+    <h3 class="text-center mt-5 mb-4">Socios Comerciales</h3>
+    <div class="row justify-content-center">
+        <div class="col-6 col-md-3 mb-4 text-center" th:each="aliado : ${aliados}">
+            <img th:if="${aliado.logoUrl}" th:src="${aliado.logoUrl}" th:alt="${aliado.nombre}"
+                 class="img-fluid" style="max-height:100px;">
+            <p th:text="${aliado.nombre}" th:unless="${aliado.logoUrl}"></p>
+        </div>
+    </div>
+    <p th:if="${#lists.isEmpty(aliados)}" class="text-center text-muted">Aun no hay socios publicados.</p>
+</div>
+</body>
+</html>

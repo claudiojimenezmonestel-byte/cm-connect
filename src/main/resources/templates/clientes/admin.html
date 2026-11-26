@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: layout('Administrar Clientes y Aliados - C&M Connect', ~{::#contenido})}">
+<body>
+<div id="contenido">
+    <h2>Administrar Clientes y Aliados</h2>
+
+    <a th:href="@{/clientes/nuevo}" class="btn btn-primary mb-3">Nuevo Cliente/Aliado</a>
+    <a th:href="@{/clientes}" class="btn btn-outline-secondary mb-3">Ver vista publica</a>
+
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Tipo</th>
+                <th>Descripcion</th>
+                <th>Activo</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="cliente : ${clientes}">
+                <td th:text="${cliente.idCliente}"></td>
+                <td th:text="${cliente.nombre}"></td>
+                <td th:text="${cliente.tipo}"></td>
+                <td th:text="${cliente.descripcion}"></td>
+                <td th:text="${cliente.activo} ? 'Si' : 'No'"></td>
+                <td>
+                    <a th:href="@{/clientes/editar/{id}(id=${cliente.idCliente})}" class="btn btn-warning btn-sm">Editar</a>
+                    <a th:href="@{/clientes/eliminar/{id}(id=${cliente.idCliente})}" class="btn btn-danger btn-sm"
+                       onclick="return confirm('¿Eliminar este cliente/aliado?');">Eliminar</a>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

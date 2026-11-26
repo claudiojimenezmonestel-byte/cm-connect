@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+    <head th:replace="~{fragmentos/header :: header('Administrar Plantas - C&M Connect')}"></head>
+    <body>
+        <nav th:replace="~{fragmentos/navbar :: navbar}"></nav>
+
+        <div class="container mt-5">
+            <div class="text-white p-3 mb-4 rounded" style="background-color:#1B3A5C;">
+                <h2 class="mb-0">Administrar proyectos de Grupo CYM</h2>
+            </div>
+
+            <a th:href="@{/plantas/nuevo}" class="btn btn-primary mb-3">Nuevo proyecto</a>
+            <a th:href="@{/plantas}" class="btn btn-outline-secondary mb-3">Ver vista publica</a>
+
+            <table class="table table-bordered">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nombre</th>
+                        <th>Tipo</th>
+                        <th>Capacidad</th>
+                        <th>Activo</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="planta : ${plantas}">
+                        <td th:text="${planta.idPlanta}"></td>
+                        <td th:text="${planta.nombre}"></td>
+                        <td th:text="${planta.tipo}"></td>
+                        <td th:text="${planta.capacidad}"></td>
+                        <td th:text="${planta.activo} ? 'Si' : 'No'"></td>
+                        <td>
+                            <a th:href="@{/plantas/editar/{id}(id=${planta.idPlanta})}" class="btn btn-warning btn-sm">Editar</a>
+                            <a th:href="@{/plantas/eliminar/{id}(id=${planta.idPlanta})}" class="btn btn-danger btn-sm"
+                               onclick="return confirm('¿Eliminar este proyecto?');">Eliminar</a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div th:replace="~{fragmentos/footer :: footer}"></div>
+    </body>
+</html>

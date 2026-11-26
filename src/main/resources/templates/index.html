@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+    <head th:replace="~{fragmentos/header :: header('C&M Ingeniería')}"></head>
+    <body>
+        <style>
+            :root {
+                --cm-azul: #1B3A5C;
+                --cm-azul-oscuro: #12283F;
+                --cm-gris: #4A5A6A;
+                --cm-ambar: #E8871E;
+                --cm-fondo: #F5F6F7;
+            }
+
+            body {
+                background-color: var(--cm-fondo);
+            }
+
+            .cm-hero {
+                background-color: var(--cm-azul);
+                color: #fff;
+                padding: 5rem 0 4rem 0;
+            }
+
+            .cm-hero .btn-cm-primario {
+                background-color: var(--cm-ambar);
+                border-color: var(--cm-ambar);
+                color: #1A1D21;
+                font-weight: 600;
+            }
+
+            .cm-hero .btn-cm-primario:hover {
+                background-color: #cf7715;
+                border-color: #cf7715;
+                color: #1A1D21;
+            }
+
+            .cm-hero .btn-cm-secundario {
+                background-color: transparent;
+                border-color: rgba(255,255,255,0.6);
+                color: #fff;
+            }
+
+            .cm-hero .btn-cm-secundario:hover {
+                background-color: rgba(255,255,255,0.1);
+                border-color: #fff;
+                color: #fff;
+            }
+
+            .cm-dato {
+                
+                color: #d9e0e6;
+            }
+
+            .cm-card-acceso {
+                border: none;
+                border-top: 4px solid var(--cm-azul);
+                transition: transform 0.15s ease-in-out;
+            }
+
+            .cm-card-acceso:hover {
+                transform: translateY(-4px);
+            }
+
+            .cm-seccion-titulo {
+                color: var(--cm-azul);
+                font-weight: 700;
+            }
+
+            .cm-admin-strip a {
+                color: var(--cm-gris);
+            }
+        </style>
+
+        <nav th:replace="~{fragmentos/navbar :: navbar}"></nav>
+
+        <!-- Hero -->
+        <section class="cm-hero">
+            <div class="container">
+                <h1 class="display-5 fw-bold">Grupo C&M es una empresa de ingeniería costarricense</h1>
+                <p class="lead col-lg-8">
+                    Grupo C&amp;M se dedicada a desarrollar productos y soluciones en diversos mercados e industrias. 
+                    Contamos con un equipo de profesionales multidisciplinario y personal capacitado para atender 
+                    las necesidades de nuestros clientes en todas las ramas de ingeniería.
+                </p>
+                <div class="mt-4">
+                    <a th:href="@{/servicios}" class="btn btn-cm-primario btn-lg me-2">Ver Servicios</a>
+                    <a th:href="@{/contacto}" class="btn btn-cm-secundario btn-lg">Contáctenos</a>
+                </div>
+
+               <div class="row g-4 mt-5 pt-4">
+                    <div class="col-md-4">
+                        <div class="cm-dato">
+                            <strong>Cobertura nacional</strong>
+                            <div class="small">Presencia y atención en todo el país.</div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="cm-dato">
+                            <strong>Equipo profesional</strong>
+                            <div class="small">Especialistas dedicados a cada proyecto.</div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="cm-dato">
+                            <strong>Plantas de ingeniería a la medida</strong>
+                            <div class="small">Soluciones adaptadas a cada cliente.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Accesos rapidos -->
+        <div class="container mt-5">
+            <h2 class="cm-seccion-titulo mb-4">Conozca a Grupo C&amp;M</h2>
+
+            <div class="row g-4">
+                <div class="col-md-3 col-sm-6">
+                    <div class="card cm-card-acceso h-100 shadow-sm">
+                        <div class="card-body">
+                            <h5 class="card-title">Servicios</h5>
+                            <p class="card-text small">Las soluciones de ingeniería que ofrecemos.</p>
+                            <a th:href="@{/servicios}" class="btn btn-outline-primary btn-sm">Ver más</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-3 col-sm-6">
+                    <div class="card cm-card-acceso h-100 shadow-sm">
+                        <div class="card-body">
+                            <h5 class="card-title">Proyectos</h5>
+                            <p class="card-text small">Conoce algunos de los proyectos que hemos desarrollado.</p>
+                            <a th:href="@{/plantas}" class="btn btn-outline-primary btn-sm">Ver más</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <div class="card cm-card-acceso h-100 shadow-sm">
+                        <div class="card-body">
+                            <h5 class="card-title">Sobre la Empresa</h5>
+                            <p class="card-text small">Nuestra experiencia y trayectoria.</p>
+                            <a th:href="@{/empresa}" class="btn btn-outline-primary btn-sm">Ver más</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div th:replace="~{fragmentos/footer :: footer}"></div>
+    </body>
+</html>

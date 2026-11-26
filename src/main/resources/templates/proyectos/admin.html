@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: layout('Administrar Proyectos - C&M Connect', ~{::#contenido})}">
+<body>
+<div id="contenido">
+    <h2>Administrar Proyectos</h2>
+    <a th:href="@{/proyectos/nuevo}" class="btn btn-primary mb-3">Nuevo Proyecto</a>
+    <a th:href="@{/proyectos}" class="btn btn-outline-secondary mb-3">Ver vista publica</a>
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Imagen</th>
+                <th>Nombre</th>
+                <th>Categoria</th>
+                <th>Cliente</th>
+                <th>Planta</th>
+                <th>Ubicacion</th>
+                <th>Años</th>
+                <th>Activo</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="proyecto : ${proyectos}">
+                <td th:text="${proyecto.idProyecto}"></td>
+                <td>
+                    <img th:if="${proyecto.imagenUrl}" th:src="${proyecto.imagenUrl}" height="60">
+                    <span th:unless="${proyecto.imagenUrl}">-</span>
+                </td>
+                <td th:text="${proyecto.nombre}"></td>
+                <td th:text="${proyecto.categoria != null} ? ${proyecto.categoria.nombre} : '-'"></td>
+                <td th:text="${proyecto.cliente != null} ? ${proyecto.cliente.nombre} : '-'"></td>
+                <td th:text="${proyecto.planta != null} ? ${proyecto.planta.nombre} : '-'"></td>
+                <td th:text="${proyecto.ubicacion}"></td>
+                <td th:text="${proyecto.anioEjecucion}"></td>
+                <td th:text="${proyecto.activo} ? 'Si' : 'No'"></td>
+                <td>
+                    <a th:href="@{/proyectos/editar/{id}(id=${proyecto.idProyecto})}" class="btn btn-warning btn-sm">Editar</a>
+                    <a th:href="@{/proyectos/eliminar/{id}(id=${proyecto.idProyecto})}" class="btn btn-danger btn-sm"
+                       onclick="return confirm('¿Eliminar este proyecto?');">Eliminar</a>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

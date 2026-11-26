@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+    <head th:replace="~{fragmentos/header :: header('Formulario Planta - C&M Connect')}"></head>
+    <body>
+        <nav th:replace="~{fragmentos/navbar :: navbar}"></nav>
+
+        <div class="container mt-5">
+            <div class="text-white p-3 mb-4 rounded" style="background-color:#1B3A5C;">
+                <h2 class="mb-0">Formulario para proyectos</h2>
+            </div>
+
+            <form th:action="@{/plantas/guardar}" th:object="${planta}" method="post">
+                <input type="hidden" th:field="*{idPlanta}">
+
+                <div class="mb-3">
+                    <label class="form-label">Nombre</label>
+                    <input type="text" th:field="*{nombre}" class="form-control" required>
+                    <div class="text-danger" th:if="${#fields.hasErrors('nombre')}" th:errors="*{nombre}"></div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Tipo</label>
+                    <input type="text" th:field="*{tipo}" class="form-control">
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Descripcion</label>
+                    <textarea th:field="*{descripcion}" class="form-control" rows="4"></textarea>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Capacidad</label>
+                    <input type="text" th:field="*{capacidad}" class="form-control">
+                </div>
+
+                <div class="mb-3 form-check">
+                    <input type="checkbox" th:field="*{activo}" class="form-check-input">
+                    <label class="form-check-label">Activo (visible para visitantes)</label>
+                </div>
+
+                <button type="submit" class="btn btn-success">Guardar</button>
+                <a th:href="@{/plantas/admin}" class="btn btn-secondary">Cancelar</a>
+            </form>
+        </div>
+
+        <div th:replace="~{fragmentos/footer :: footer}"></div>
+    </body>
+</html>

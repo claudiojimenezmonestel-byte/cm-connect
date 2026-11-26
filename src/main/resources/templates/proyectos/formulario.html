@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: layout('Formulario Proyecto - C&M Connect', ~{::#contenido})}">
+<body>
+<div id="contenido">
+    <h2>Formulario Proyecto</h2>
+    <form th:action="@{/proyectos/guardar}" th:object="${proyecto}" method="post" enctype="multipart/form-data">
+        <input type="hidden" th:field="*{idProyecto}">
+        <input type="hidden" th:field="*{imagenUrl}">
+
+        <div class="mb-3">
+            <label class="form-label">Nombre</label>
+            <input type="text" th:field="*{nombre}" class="form-control" required>
+            <div class="text-danger" th:if="${#fields.hasErrors('nombre')}" th:errors="*{nombre}"></div>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Descripcion</label>
+            <textarea th:field="*{descripcion}" class="form-control" rows="4"></textarea>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Ubicacion</label>
+            <input type="text" th:field="*{ubicacion}" class="form-control">
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Año de ejecucion</label>
+            <input type="number" th:field="*{anioEjecucion}" class="form-control">
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Imagen del proyecto</label>
+            <input type="file" name="imagenFile" class="form-control" accept="image/*">
+            <img th:if="${proyecto.imagenUrl}" th:src="${proyecto.imagenUrl}" height="150" class="mt-2 d-block">
+        </div>
+
+        <div class="mb-3 form-check">
+            <input type="checkbox" th:field="*{activo}" class="form-check-input">
+            <label class="form-check-label">Activo (visible para visitantes)</label>
+        </div>
+
+        <button type="submit" class="btn btn-success">Guardar</button>
+        <a th:href="@{/proyectos/admin}" class="btn btn-secondary">Cancelar</a>
+    </form>
+</div>
+</body>
+</html>

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es"
+      xmlns:th="http://www.thymeleaf.org">
+
+    <head th:replace="~{fragmentos/header :: header('Sobre la Empresa - C&M Connect')}"></head>
+
+    <body style="background-color:#f5f5f5;">
+
+        <!-- Navbar -->
+        <nav th:replace="~{fragmentos/navbar :: navbar}"></nav>
+
+        <!-- Franja azul completa -->
+        <div class="w-100 text-center text-white py-4"
+             style="background-color:#1B3A5C;">
+
+            <h2 class="fw-bold mb-2">
+                Sobre Grupo C&amp;M
+            </h2>
+
+            <p class="mb-0">
+                Información general de nuestra empresa
+            </p>
+
+        </div>
+
+        <!-- Contenido -->
+        <main class="container py-4">
+
+            <div class="row justify-content-center">
+
+                <div class="col-md-9">
+
+                    <!-- Objetivo -->
+                    <div class="bg-white p-4 mb-3 border-start border-4"
+                         style="border-color:#1B3A5C !important;">
+
+                        <h5 class="fw-bold mb-2"
+                            style="color:#1B3A5C;">
+                            Objetivo y alcance
+                        </h5>
+
+                        <p class="mb-0"
+                           th:text="${informacion.objetivoAlcance} ?: 'Información no disponible por el momento.'">
+                        </p>
+
+                    </div>
+
+                    <!-- Experiencia -->
+                    <div class="bg-white p-4 mb-3 border-start border-4"
+                         style="border-color:#1B3A5C !important;">
+
+                        <h5 class="fw-bold mb-2"
+                            style="color:#1B3A5C;">
+                            Experiencia
+                        </h5>
+
+                        <p class="mb-0"
+                           th:text="${informacion.experiencia} ?: 'Información no disponible por el momento.'">
+                        </p>
+
+                    </div>
+
+                    <!-- Calidad -->
+                    <div class="bg-white p-4 mb-3 border-start border-4"
+                         style="border-color:#1B3A5C !important;">
+
+                        <h5 class="fw-bold mb-2"
+                            style="color:#1B3A5C;">
+                            Estándares de calidad y seguridad
+                        </h5>
+
+                        <p class="mb-0"
+                           th:text="${informacion.estandaresCalidad} ?: 'Información no disponible por el momento.'">
+                        </p>
+
+                    </div>
+
+                    <!-- Cobertura -->
+                    <div class="bg-white p-4 mb-3 border-start border-4"
+                         style="border-color:#1B3A5C !important;">
+
+                        <h5 class="fw-bold mb-2"
+                            style="color:#1B3A5C;">
+                            Cobertura nacional
+                        </h5>
+
+                        <p class="mb-0"
+                           th:text="${informacion.coberturaNacional} ?: 'Información no disponible por el momento.'">
+                        </p>
+
+                    </div>
+
+                    <!-- Equipo -->
+                    <div class="bg-white p-4 mb-4 border-start border-4"
+                         style="border-color:#1B3A5C !important;">
+
+                        <h5 class="fw-bold mb-2"
+                            style="color:#1B3A5C;">
+                            Equipo profesional
+                        </h5>
+
+                        <p class="mb-0"
+                           th:text="${informacion.equipoProfesional} ?: 'Información no disponible por el momento.'">
+                        </p>
+
+                    </div>
+
+                    <!-- Ubicación -->
+                    <div class="bg-white p-4 mb-4">
+
+                        <h5 class="fw-bold mb-4"
+                            style="color:#1B3A5C;">
+                            Ubicación
+                        </h5>
+
+                        <div class="row align-items-center">
+                            <!-- Dirección -->
+                            <div class="col-12">
+
+                                <h6 class="fw-bold"
+                                    style="color:#1B3A5C;">
+                                    Dirección
+                                </h6>
+
+                                <p class="mb-3"
+                                   th:text="${informacion.ubicacionFisica} ?: 'Información no disponible por el momento.'">
+                                </p>
+
+                                <p class="text-muted mb-0">
+                                    Grupo C&amp;M brinda atención a clientes y proyectos
+                                    en distintas zonas del país.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </main>
+
+        <!-- Footer -->
+        <div th:replace="~{fragmentos/footer :: footer}"></div>
+
+    </body>
+</html>

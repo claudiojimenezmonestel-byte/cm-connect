@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: layout('Proyectos - C&M Connect', ~{::#contenido})}">
+<body>
+<div id="contenido">
+    <div class="text-white p-3 mb-4 rounded" style="background-color:#1B3A5C;">
+        <h2 class="mb-0">Proyectos en Ejecución</h2>
+    </div>
+    <p class="text-muted">Conoce algunos de los proyectos que hemos desarrollado.</p>
+    <div class="row" th:if="${not #lists.isEmpty(proyectos)}">
+        <div class="col-md-4 mb-4" th:each="proyecto : ${proyectos}">
+            <div class="card h-100 shadow-sm">
+                <img th:if="${proyecto.imagenUrl}" th:src="${proyecto.imagenUrl}" class="card-img-top"
+                     style="height:180px;object-fit:cover;">
+                <div class="card-body">
+                    <span class="badge bg-secondary mb-2" th:if="${proyecto.categoria != null}" th:text="${proyecto.categoria.nombre}"></span>
+                    <h5 class="card-title" th:text="${proyecto.nombre}"></h5>
+                    <p class="card-text" th:text="${proyecto.descripcion}"></p>
+                    <p class="card-text">
+                        <small class="text-muted" th:text="${proyecto.ubicacion}"></small>
+                        <small class="text-muted" th:if="${proyecto.anioEjecucion}"> - [[${proyecto.anioEjecucion}]]</small>
+                    </p>
+                    <p class="card-text" th:if="${proyecto.cliente}">
+                        <small class="text-muted">Cliente: <span th:text="${proyecto.cliente.nombre}"></span></small>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <p th:if="${#lists.isEmpty(proyectos)}">Aun no hay proyectos publicados.</p>
+</div>
+</body>
+</html>

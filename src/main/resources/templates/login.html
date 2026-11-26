@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragmentos/header :: header('C&M Ingeniería')}"></head>
+
+<body style="margin: 0; background-color: #244d78;">
+
+    <!-- Navbar general del proyecto -->
+    <div th:replace="~{fragmentos/navbar :: navbar}"></div>
+
+    <!-- Área del login -->
+    <main class="d-flex justify-content-center align-items-center"
+          style="
+              background-color: #244d78;
+              min-height: 85vh;
+              padding: 50px 15px;
+          ">
+
+        <div class="col-11 col-sm-8 col-md-6 col-lg-4">
+
+            <div class="card shadow border-0 rounded-3">
+
+                <div class="card-body p-4">
+
+                    <div class="text-center mb-4">
+
+                        <h2 class="fw-bold mb-2"
+                            style="color: #1f456e;">
+                            Iniciar sesión
+                        </h2>
+
+                        <p class="text-muted mb-0">
+                            Acceso al sistema C&amp;M Connect
+                        </p>
+
+                    </div>
+
+                    <form th:action="@{/login}" method="post">
+
+                        <div class="mb-3">
+
+                            <label class="form-label fw-semibold">
+                                Correo electrónico
+                            </label>
+
+                            <input type="text"
+                                   name="username"
+                                   class="form-control"
+                                   placeholder="Ingrese su correo"
+                                   required>
+
+                        </div>
+
+                        <div class="mb-4">
+
+                            <label class="form-label fw-semibold">
+                                Contraseña
+                            </label>
+
+                            <input type="password"
+                                   name="password"
+                                   class="form-control"
+                                   placeholder="Ingrese su contraseña"
+                                   required>
+
+                        </div>
+
+                        <button type="submit"
+                                class="btn w-100 text-white fw-semibold"
+                                style="background-color: #f28c18;">
+
+                            Iniciar sesión
+
+                        </button>
+
+                    </form>
+
+                    <div class="text-center mt-4">
+
+                        <small class="text-muted">
+                            Acceso exclusivo para personal autorizado
+                        </small>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- Footer general del proyecto -->
+    <div th:replace="~{fragmentos/footer :: footer}"></div>
+
+    <style>
+
+        /* Evita espacios blancos entre login y footer */
+        body {
+            background-color: #244d78 !important;
+        }
+
+        footer {
+            margin-top: 0 !important;
+        }
+
+    </style>
+
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+    <head th:replace="~{fragmentos/header :: header(#{solicitud.admin.titulo} + ' - C&M Connect')}"></head>
+    <body>
+        <nav th:replace="~{fragmentos/navbar :: navbar}"></nav>
+
+        <div class="container mt-5 mb-5">
+            <h2 th:text="#{solicitud.admin.titulo}"></h2>
+
+            <div class="alert alert-success" th:if="${todoOk}" th:text="${todoOk}"></div>
+            <div class="alert alert-danger" th:if="${error}" th:text="${error}"></div>
+
+            <form th:action="@{/solicitudes/admin}" method="get" class="row g-2 mb-3">
+                <div class="col-auto">
+                    <select name="estado" class="form-select" onchange="this.form.submit()">
+                        <option value="" th:selected="${filtroEstado == null or filtroEstado == ''}" th:text="#{solicitud.filtro.todos}"></option>
+                        <option th:each="e : ${estados}"
+                                th:value="${e.nombre}"
+                                th:selected="${filtroEstado == e.nombre}"
+                                th:text="${e.nombre}"></option>
+                    </select>
+                </div>
+            </form>
+
+            <table class="table table-bordered align-middle">
+                <thead>
+                    <tr>
+                        <th th:text="#{solicitud.columna.id}"></th>
+                        <th th:text="#{solicitud.columna.nombre}"></th>
+                        <th th:text="#{solicitud.columna.correo}"></th>
+                        <th th:text="#{solicitud.columna.servicio}"></th>
+                        <th th:text="#{solicitud.columna.estado}"></th>
+                        <th th:text="#{solicitud.columna.fecha}"></th>
+                        <th th:text="#{solicitud.columna.acciones}"></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="s : ${solicitudes}">
+                        <td th:text="${s.idSolicitud}"></td>
+                        <td th:text="${s.nombre}"></td>
+                        <td th:text="${s.correo}"></td>
+                        <td>
+                            <span th:if="${s.servicio != null}" th:text="${s.servicio.nombre}"></span>
+                            <span th:unless="${s.servicio != null}" th:text="#{contacto.servicio.general}"></span>
+                        </td>
+                        <td>
+                            <span class="badge bg-secondary" th:text="${s.estado.nombre}"></span>
+                        </td>
+                        <td th:text="${#temporals.format(s.fechaCreacion, 'dd/MM/yyyy HH:mm')}"></td>
+                        <td>
+                            <a th:href="@{/solicitudes/detalle/{id}(id=${s.idSolicitud})}" class="btn btn-primary btn-sm" th:text="#{solicitud.verCambiarEstado}"></a>
+                        </td>
+                    </tr>
+                    <tr th:if="${#lists.isEmpty(solicitudes)}">
+                        <td colspan="7" class="text-center text-muted" th:text="#{solicitud.sinRegistros}"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <footer th:replace="~{fragmentos/footer :: footer}"></footer>
+    </body>
+</html>

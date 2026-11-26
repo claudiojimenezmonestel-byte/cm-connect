@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+    <head th:replace="~{fragmentos/header :: header('Formulario Area - C&M Connect')}"></head>
+    <body>
+        <nav th:replace="~{fragmentos/navbar :: navbar}"></nav>
+
+        <div class="container mt-5">
+            <h2>Formulario Area de Especialidad</h2>
+
+            <form th:action="@{/areas/guardar}" th:object="${area}" method="post">
+                <input type="hidden" th:field="*{idArea}">
+
+                <div class="mb-3">
+                    <label class="form-label">Nombre</label>
+                    <input type="text" th:field="*{nombre}" class="form-control" required>
+                    <div class="text-danger" th:if="${#fields.hasErrors('nombre')}" th:errors="*{nombre}"></div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Descripcion</label>
+                    <textarea th:field="*{descripcion}" class="form-control" rows="4"></textarea>
+                </div>
+
+                <div class="mb-3 form-check">
+                    <input type="checkbox" th:field="*{activo}" class="form-check-input">
+                    <label class="form-check-label">Activo (visible para visitantes)</label>
+                </div>
+
+                <button type="submit" class="btn btn-success">Guardar</button>
+                <a th:href="@{/areas/admin}" class="btn btn-secondary">Cancelar</a>
+            </form>
+        </div>
+    </body>
+</html>

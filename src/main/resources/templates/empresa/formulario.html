@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+    <head th:replace="~{fragmentos/header :: header('Editar Informacion de la Empresa - C&M Connect')}"></head>
+    <body>
+        <nav th:replace="~{fragmentos/navbar :: navbar}"></nav>
+        <div class="container mt-5">
+            <div class="text-white p-3 mb-4 rounded" style="background-color:#1B3A5C;">
+                <h2 class="mb-0">Editar Informacion de la Empresa</h2>
+            </div>
+            <form th:action="@{/empresa/guardar}" th:object="${informacion}" method="post">
+                <input type="hidden" th:field="*{idInformacion}">
+                <div class="mb-3">
+                    <label class="form-label">Objetivo y alcance</label>
+                    <textarea th:field="*{objetivoAlcance}" class="form-control" rows="3"></textarea>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Ubicacion fisica</label>
+                    <input type="text" th:field="*{ubicacionFisica}" class="form-control">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Experiencia</label>
+                    <textarea th:field="*{experiencia}" class="form-control" rows="3"></textarea>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Estandares de calidad y seguridad</label>
+                    <textarea th:field="*{estandaresCalidad}" class="form-control" rows="3"></textarea>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Cobertura nacional</label>
+                    <textarea th:field="*{coberturaNacional}" class="form-control" rows="2"></textarea>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Equipo profesional</label>
+                    <textarea th:field="*{equipoProfesional}" class="form-control" rows="3"></textarea>
+                </div>
+                <button type="submit" class="btn btn-success">Guardar</button>
+                <a th:href="@{/empresa}" class="btn btn-secondary">Cancelar</a>
+            </form>
+        </div>
+        <div th:replace="~{fragmentos/footer :: footer}"></div>
+    </body>
+</html>

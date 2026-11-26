@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+    <head th:replace="~{fragmentos/header :: header('Administrar Servicios - C&M Connect')}"></head>
+    <body>
+        <nav th:replace="~{fragmentos/navbar :: navbar}"></nav>
+
+        <div class="container mt-5">
+            <h2>Administrar Servicios</h2>
+
+            <a th:href="@{/servicios/nuevo}" class="btn btn-primary mb-3">Nuevo Servicio</a>
+            <a th:href="@{/servicios}" class="btn btn-outline-secondary mb-3">Ver vista publica</a>
+
+            <table class="table table-bordered">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nombre</th>
+                        <th>Categoria</th>
+                        <th>Descripcion</th>
+                        <th>Activo</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="servicio : ${servicios}">
+                        <td th:text="${servicio.idServicio}"></td>
+                        <td th:text="${servicio.nombre}"></td>
+                        <td th:text="${servicio.categoria}"></td>
+                        <td th:text="${servicio.descripcion}"></td>
+                        <td th:text="${servicio.activo} ? 'Si' : 'No'"></td>
+                        <td>
+                            <a th:href="@{/servicios/editar/{id}(id=${servicio.idServicio})}" class="btn btn-warning btn-sm">Editar</a>
+                            <a th:href="@{/servicios/eliminar/{id}(id=${servicio.idServicio})}" class="btn btn-danger btn-sm"
+                               onclick="return confirm('¿Eliminar este servicio?');">Eliminar</a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <div th:replace="~{fragmentos/footer :: footer}"></div>
+    </body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: layout('Formulario Cliente/Aliado - C&M Connect', ~{::#contenido})}">
+<body>
+<div id="contenido">
+    <h2>Formulario Cliente / Aliado</h2>
+
+    <form th:action="@{/clientes/guardar}" th:object="${cliente}" method="post">
+        <input type="hidden" th:field="*{idCliente}">
+
+        <div class="mb-3">
+            <label class="form-label">Nombre</label>
+            <input type="text" th:field="*{nombre}" class="form-control" required>
+            <div class="text-danger" th:if="${#fields.hasErrors('nombre')}" th:errors="*{nombre}"></div>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Tipo</label>
+            <select th:field="*{tipo}" class="form-select" required>
+                <option value="">-- Seleccione --</option>
+                <option value="Cliente">Cliente</option>
+                <option value="Aliado">Aliado</option>
+            </select>
+            <div class="text-danger" th:if="${#fields.hasErrors('tipo')}" th:errors="*{tipo}"></div>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">URL del logo (opcional)</label>
+            <input type="text" th:field="*{logoUrl}" class="form-control" placeholder="https://...">
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Descripcion</label>
+            <textarea th:field="*{descripcion}" class="form-control" rows="4"></textarea>
+        </div>
+
+        <div class="mb-3 form-check">
+            <input type="checkbox" th:field="*{activo}" class="form-check-input">
+            <label class="form-check-label">Activo (visible para visitantes)</label>
+        </div>
+
+        <button type="submit" class="btn btn-success">Guardar</button>
+        <a th:href="@{/clientes/admin}" class="btn btn-secondary">Cancelar</a>
+    </form>
+</div>
+</body>
+</html>

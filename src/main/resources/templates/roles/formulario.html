@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<!--
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this template
+-->
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos/header :: header('C&M Ingeniería')}"></head>
+<body>
+
+<div class="container mt-5">
+    <h2>Formulario Rol</h2>
+
+    <form th:action="@{/roles/guardar}" th:object="${rol}" method="post">
+        <input type="hidden" th:field="*{idRol}">
+
+        <div class="mb-3">
+            <label class="form-label">Nombre</label>
+            <input type="text" th:field="*{nombre}" class="form-control" required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Descripción</label>
+            <input type="text" th:field="*{descripcion}" class="form-control">
+        </div>
+
+        <button type="submit" class="btn btn-success">Guardar</button>
+        <a href="/roles" class="btn btn-secondary">Cancelar</a>
+    </form>
+</div>
+
+</body>
+</html>

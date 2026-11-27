@@ -11,7 +11,13 @@ Aplicación web académica desarrollada en equipo para gestionar el catálogo de
 
 ## Mi aporte
 
-Soy Claudio Jiménez Monestel. Participé en la preparación de la demo y en la unificación del diseño y la documentación. Para la revisión del avance, ayudé a organizar el tablero de planificación con métricas y entregables del equipo.
+Soy Claudio Jiménez Monestel. Participé desde las etapas iniciales del proyecto, tomando la iniciativa en su organización y estructuración mediante la creación de la estructura de carpetas y directorios para organizar los diferentes componentes, documentos y recursos del sistema.
+
+En el área de desarrollo, participé directamente en la programación de la primera parte del sistema y en la implementación de la funcionalidad del formulario de contacto, desarrollando el mecanismo para que las consultas enviadas por los usuarios fueran recibidas mediante correo electrónico.
+
+Adicionalmente, colaboré en la coordinación y planificación del equipo, organizando el tablero de trabajo, dando seguimiento a las métricas de avance, las actividades y los entregables. También participé en la preparación de la demostración funcional del sistema, la integración y unificación del diseño de la presentación y la consolidación de la documentación técnica.
+
+Mi participación abarcó desde la estructuración inicial y el desarrollo de funcionalidades hasta la planificación, coordinación, documentación y presentación del proyecto.
 
 ## Tecnologías
 
